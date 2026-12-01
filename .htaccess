@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.html
+<FilesMatch "(?i)^(?:\.env(?:\..*)?|\.ht.*|.*\.(?:sql|log|bak|ini))$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:config|helpers|models|vendor|logs|uploads|api/uploads)(?:/|$) - [F,L,NC]
+</IfModule>

@@ -1,0 +1,94 @@
+/* Shared presentation for the school and SDO staging menus. */
+:root {
+    color-scheme: light;
+    --navy: #11294b;
+    --blue: #16477e;
+    --gold: #ffd147;
+    --ink: #122d4f;
+    --muted: #425972;
+    --border: #ccd9e8;
+    --surface: #fff;
+    --background: #edf3f9;
+    font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); }
+.wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { background: var(--navy); color: white; border-bottom: 5px solid var(--gold); }
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 19px;
+    color: inherit;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-decoration: none;
+}
+.brand img { width: 52px; height: 52px; object-fit: contain; }
+main { padding-block: 37px 52px; }
+.intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.45rem); line-height: 1.05; letter-spacing: -.035em; }
+.intro p { margin-top: 12px; color: var(--muted); max-width: 58ch; }
+.sign-ins { display: flex; flex-wrap: wrap; gap: 8px; }
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    font-size: .875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+}
+.button:hover { background: var(--navy); border-color: var(--navy); }
+.button--outline { color: var(--blue); background: var(--surface); }
+.button--outline:hover { background: #e4eef9; color: var(--navy); }
+a:focus-visible { outline: 3px solid #2266aa; outline-offset: 4px; }
+.brand:focus-visible { outline-color: var(--gold); }
+.workflows { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; align-items: start; }
+.workflows--single { grid-template-columns: minmax(0, 620px); }
+.workflow h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; font-size: 1.16rem; }
+.workflow h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: #ce9100; }
+.cards { display: grid; gap: 9px; }
+.card { padding: 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.card-top { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; }
+.card-summary { display: flex; align-items: flex-start; gap: 11px; }
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex: 0 0 37px;
+    border-radius: 9px;
+    background: #e9f1fa;
+    color: var(--blue);
+    font-size: 1rem;
+}
+.card-icon--review { background: #fff3ce; color: #765000; }
+.card-icon--excel { background: #e4f3e8; color: #23613c; }
+.card h3 { font-size: 1rem; line-height: 1.3; }
+.card p { margin-top: 4px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.workbook { display: inline-flex; align-items: center; gap: 7px; margin-top: 9px; color: var(--blue); font-size: .875rem; font-weight: 650; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; gap: 16px; }
+    .workflows { grid-template-columns: 1fr; gap: 25px; }
+}
+
+@media (max-width: 480px) {
+    .wrap { width: calc(100% - 30px); }
+    main { padding-top: 28px; }
+    .card-top { grid-template-columns: 1fr; gap: 10px; justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+}
